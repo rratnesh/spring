@@ -4,16 +4,18 @@ import java.util.List;
 
 public class OrderProcessor {
 
-    RazorPay razorPay = new RazorPay();
-    StripePay stripePay = new StripePay();
+    PaymentGateway paymentGateway;
+
+    public OrderProcessor(PaymentGateway paymentGateway) {
+        this.paymentGateway = paymentGateway;
+    }
 
     public void processOrder(List<Item> items) {
         Integer total = 0;
         for (Item item : items) {
             total += item.price;
         }
-//        boolean result = razorPay.makePayment(total);
-        boolean result = stripePay.doPayment(total);
+        boolean result = paymentGateway.processPayment(total);
         System.out.println("Total Payment" + total);
         if (result) {
             System.out.println("Order Processed");

@@ -1,5 +1,7 @@
 import DI.Item;
 import DI.OrderProcessor;
+import DI.RazorPayWrapper;
+import DI.StripePayWrapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +13,9 @@ public class Main {
         List<Item> items = new ArrayList<>();
         items.add(new Item(5, "Parle G"));
         items.add(new Item(10, "Kurkure"));
-        OrderProcessor orderProcessor = new OrderProcessor();
+        RazorPayWrapper razorPayWrapper = new RazorPayWrapper();
+        StripePayWrapper stripePayWrapper = new StripePayWrapper();
+        OrderProcessor orderProcessor = new OrderProcessor(razorPayWrapper);
         orderProcessor.processOrder(items);
     }
 }
